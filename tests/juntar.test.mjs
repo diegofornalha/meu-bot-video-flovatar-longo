@@ -17,7 +17,7 @@ const temFfmpeg = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' }).status
 test('o nome do capítulo e o relógio do YouTube', () => {
   assert.equal(nomeDoCapitulo('mosias-01'), 'Mosias 1');
   assert.equal(nomeDoCapitulo('mosias-29'), 'Mosias 29');
-  assert.equal(nomeDoCapitulo('1-nefi-03', { '1-nefi': '1 Néfi' }), '1 Néfi 3');
+  assert.equal(nomeDoCapitulo('1nefi-03', { '1nefi': '1 Néfi' }), '1 Néfi 3');
   assert.equal(nomeDoCapitulo('palavras-de-mormon-01'), 'Palavras De Mormon 1');
   assert.deepEqual([0, 5.9, 65, 600, 3723.4].map(relogio), ['0:00', '0:05', '1:05', '10:00', '1:02:03']);
 });
