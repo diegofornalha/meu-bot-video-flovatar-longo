@@ -201,6 +201,17 @@
      "versiculos": "definido",
      "juntar": "espera",
      "publicar": "espera"
+    },
+    "final": {
+     "abertura": {
+      "segundos": 9
+     },
+     "segundos": {
+      "v005": 32.2,
+      "v001": 69.3,
+      "v002": 67.9
+     },
+     "completo": null
     }
    }
   ],
@@ -225,5 +236,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:56:07.681Z"
+ "geradoEm": "2026-12-23T17:07:19.136Z"
 }
