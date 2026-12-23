@@ -72,21 +72,21 @@
   }
  },
  "conteudo": {
-  "total": 4,
+  "total": 5,
   "versiculos": {
-   "definido": 4
+   "definido": 5
   },
   "texto": {
    "gerado": 3,
-   "gerar": 1
+   "gerar": 2
   },
   "audio": {
    "aprovar": 2,
-   "falta": 1,
+   "falta": 2,
    "narrar": 1
   },
   "video": {
-   "espera": 4
+   "espera": 5
   },
   "historias": [
    {
@@ -158,6 +158,22 @@
      "audio": "narrar",
      "video": "espera"
     }
+   },
+   {
+    "video": "v005",
+    "slug": "mosias-01-p0-antes-de-mosias",
+    "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "capitulo": "mosias-01",
+    "parte": 0,
+    "recap": true,
+    "resume": "palavrasdemormon-01",
+    "titulo": "Antes de Mosias: as Palavras de Mórmon",
+    "etapas": {
+     "versiculos": "definido",
+     "texto": "gerar",
+     "audio": "falta",
+     "video": "espera"
+    }
    }
   ],
   "capitulos": [
@@ -165,6 +181,7 @@
     "id": "mosias-01",
     "versiculos": 18,
     "partes": [
+     "v005",
      "v001",
      "v002",
      "v003",
@@ -199,5 +216,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:36:31.715Z"
+ "geradoEm": "2026-12-23T16:36:51.723Z"
 }
