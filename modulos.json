@@ -5,7 +5,7 @@
       "id": "video-flovatar-longo",
       "rotulo": "Vídeo Flovatar · Longos",
       "descricao": "O Livro de Mórmon em vídeo longo horizontal (1920 × 1080), no mesmo traço, voz e legenda dos vídeos curtos: um vídeo por capítulo, recontado versículo a versículo. O capítulo é dividido em blocos de versículos, cada bloco vira uma parte, e no fim as partes são juntadas num vídeo só. Usa o motor do Vídeo Flovatar numa versão fixada, e o Estúdio mostra o andamento de cada capítulo.",
-      "versao": "0.3.0",
+      "versao": "0.4.0",
       "pasta": "video-flovatar-longo",
       "instalar": "instalar.sh",
       "desinstalar": "desinstalar.sh",

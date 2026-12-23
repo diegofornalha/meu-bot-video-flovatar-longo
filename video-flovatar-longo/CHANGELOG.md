@@ -1,5 +1,13 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.4.0
+
+- **Botão "Aprovado" no áudio de cada parte.** O mp3 que espera você ouvir ganhou o botão **Aprovado**, debaixo de
+  "espera você ouvir e aprovar": ouça o mp3 (o botão "Abrir áudios" leva à pasta) e clique. No app, o clique leva o
+  pedido ao chat e a conversa marca no computador da série; a parte aprovada entra na fila do vídeo.
+- A recapitulação aparece em cima das partes do capítulo, na ordem em que entra no vídeo.
+- Motor na marca `video-flovatar-v0.25.0`.
+
 ## 0.3.0
 
 - **Recapitulação.** O vídeo de um capítulo pode começar com um trecho curto (uns 20 a 30 s) que resume o capítulo de
