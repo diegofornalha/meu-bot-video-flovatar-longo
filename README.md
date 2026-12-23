@@ -34,7 +34,7 @@ A regra para os dois repositórios não ficarem diferentes:
 | 2 | Texto | Cada bloco é recontado na voz da série, versículo a versículo |
 | 3 | Áudio | A narração de cada parte; você ouve e aprova |
 | 4 | Vídeo da parte | Cada parte é animada na tela horizontal (um construtor e um revisor independente) |
-| 5 | Juntar | As partes prontas viram um vídeo só: é a etapa que os curtos não têm |
+| 5 | Finalização | As partes prontas viram um vídeo só (juntar), e você assiste e aprova: é a etapa que os curtos não têm |
 | 6 | Publicar | O vídeo completo ganha data no YouTube, e o curto do capítulo aponta para ele |
 
 ## Usar

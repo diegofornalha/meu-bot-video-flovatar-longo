@@ -7,9 +7,11 @@
   "nomeDaSerie": "da série de vídeos longos do Flovatar (O Livro de Mórmon, horizontal)",
   "caminho": "Dos versículos ao vídeo completo",
   "contagem": "partes feitas",
-  "completa": "As {n} partes estão feitas, e os capítulos estão juntados e com data no YouTube.",
+  "completa": "As {n} partes estão feitas, e os capítulos estão juntados, aprovados e com data no YouTube.",
   "youtube": "capitulo",
-  "vinhetas": { "abertura": "vinhetas/abertura.mp4" },
+  "vinhetas": {
+    "abertura": "vinhetas/abertura.mp4"
+  },
   "comandos": {
     "juntar": "node {dir}/motor/longo/juntar.mjs"
   },
@@ -66,10 +68,10 @@
     },
     {
       "k": "juntar",
-      "nome": "Juntar",
-      "rotulo": "juntar",
+      "nome": "Finalização",
+      "rotulo": "finalização",
       "motor": "motor: juntar (ffmpeg)",
-      "oque": "As partes prontas do capítulo viram um vídeo só.",
+      "oque": "As partes prontas do capítulo viram um vídeo só. Você assiste e aprova.",
       "pasta": "completos",
       "abrir": "Abrir completos",
       "acoes": {
@@ -77,14 +79,22 @@
           "botao": "Juntar",
           "title": "Leva ao chat o pedido de juntar as partes de {capitulo}",
           "frase": "As partes de {capitulo} estão prontas para virar um vídeo só.",
-          "dica": "Quem junta é uma conversa do chat; depois um revisor assiste ao vídeo inteiro.",
-          "pedido": "Junte as partes de {capitulo} ({partes}) no vídeo completo {serie}. No computador da série (pela ponte “Este computador”), rode {cmd.juntar} {id}: ele recusa se faltar parte ou se alguma não estiver pronta, junta na ordem dos blocos, acerta o volume, confere a duração e grava a lista de tempos de cada bloco (os capítulos do vídeo no YouTube). O vídeo sai em {pasta.completos}. Depois peça a um revisor independente para assistir ao vídeo inteiro (as emendas entre as partes, o volume, a legenda) e me mostre o parecer. No fim, rode {cmd.andamento}. Não publique nada."
+          "dica": "Quem junta é uma conversa do chat; depois um revisor assiste ao vídeo inteiro, e por último você.",
+          "pedido": "Junte as partes de {capitulo} ({partes}) no vídeo completo {serie}. No computador da série (pela ponte “Este computador”), rode {cmd.juntar} {id}: ele recusa se faltar parte ou se alguma não estiver pronta, junta na ordem dos blocos, acerta o volume, confere a duração e grava a lista de tempos de cada bloco (os capítulos do vídeo no YouTube). O vídeo sai em {pasta.completos}. Depois peça a um revisor independente para assistir ao vídeo inteiro (as emendas entre as partes, o volume, a legenda) e me mostre o parecer. No fim, rode {cmd.andamento}. Não aprove o vídeo por mim (eu assisto e clico em Aprovado na Finalização) e não publique nada."
         },
         "deNovo": {
           "herda": "juntar",
           "botao": "Juntar de novo",
           "title": "Uma parte mudou depois de juntar: leva ao chat o pedido de juntar {capitulo} de novo",
           "frase": "Uma parte de {capitulo} mudou depois que o vídeo completo foi feito."
+        },
+        "aprovar": {
+          "botao": "Aprovado",
+          "title": "Clique depois de assistir ao vídeo completo de {capitulo}: ele fica aprovado e pode ganhar data no YouTube",
+          "frase": "A aprovação do vídeo completo de {capitulo} foi para o chat.",
+          "dica": "Quem marca é uma conversa, no computador da série: envie o pedido e a página mostra “assistido e aprovado” em seguida.",
+          "dobra": "Ver o pedido que foi para o chat",
+          "pedido": "Assisti e aprovo o vídeo completo de {capitulo} {serie}. No computador da série (pela ponte “Este computador”), rode {cmd.serie} completo {id} aprovado e depois {cmd.andamento}, e me mostre a saída. É só marcar: não junte de novo, não mexa nas partes e não publique nada."
         }
       }
     },
@@ -93,7 +103,7 @@
       "nome": "Publicar",
       "rotulo": "publicar",
       "motor": "YouTube: vídeo longo",
-      "oque": "O vídeo completo ganha data no YouTube, e o curto do capítulo aponta para ele.",
+      "oque": "O vídeo completo aprovado ganha data no YouTube, e o curto do capítulo aponta para ele.",
       "acoes": {
         "agendar": {
           "botao": "Agendar",

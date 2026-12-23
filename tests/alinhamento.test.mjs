@@ -92,6 +92,10 @@ test('o perfil dos longos serve no motor da marca, e o motor deste clone é o da
     assert.ok(t.length > 40, `${e.k}.${nome}: pedido vazio`); assert.doesNotMatch(t, /\{[a-z.]+\}|\[\[|\]\]/i, `${e.k}.${nome}: sobrou chave sem valor em "${t.slice(0, 80)}"`);
   }
   assert.match(preencher(acaoDe(daqui('juntar'), 'juntar').pedido, v), /node \/serie\/motor\/longo\/juntar\.mjs mosias-01/);
+  // a finalização: quem junta não aprova; o Aprovado é o clique de quem assistiu, e o pedido dele só marca
+  assert.equal(daqui('juntar').nome, 'Finalização'); assert.match(acaoDe(daqui('juntar'), 'juntar').pedido, /Não aprove o vídeo por mim/);
+  const aprovar = preencher(acaoDe(daqui('juntar'), 'aprovar').pedido, v); assert.equal(acaoDe(daqui('juntar'), 'aprovar').botao, 'Aprovado');
+  assert.match(aprovar, /^Assisti e aprovo o vídeo completo de Mosias 1 .*rode node \/serie\/motor\/video-flovatar\/serie\.mjs completo mosias-01 aprovado e depois sh \/serie\/motor\/ferramentas\/andamento\.sh/); assert.match(aprovar, /não junte de novo, não mexa nas partes e não publique nada/);
   assert.ok(fs.existsSync(path.join(RAIZ, 'longo', 'juntar.mjs')));
 });
 

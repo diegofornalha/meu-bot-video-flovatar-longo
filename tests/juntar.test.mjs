@@ -83,7 +83,7 @@ test('os argumentos do ffmpeg: a ordem dos segmentos, o ganho e as marcas de cor
 });
 
 test('juntar de verdade: três partes de mentira viram um vídeo só, na ordem, com a duração somada e a lista de tempos', { timeout: 300000, skip: !temMotor ? 'o motor não está neste clone: rode sh base.sh' : !temFfmpeg ? 'sem ffmpeg nesta máquina' : false }, async () => {
-  const { aprovarBlocos, lerSerie, pastaDoVideo, pastaDoCompleto } = await import(path.join(RAIZ, 'video-flovatar', 'serie.mjs'));
+  const { aprovarBlocos, lerSerie, marcarCompleto, pastaDoVideo, pastaDoCompleto } = await import(path.join(RAIZ, 'video-flovatar', 'serie.mjs'));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'juntar ')), D = path.join(tmp, 'serie'), motor = path.join(D, 'motor');
   process.env.RENDER_TRAVA = path.join(tmp, 'trava');   // a trava de teste: nunca espera (nem segura) o render de verdade da máquina
   const ff = a => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
@@ -140,7 +140,10 @@ test('juntar de verdade: três partes de mentira viram um vídeo só, na ordem, 
     assert.deepEqual(reg.partes.map(p => [p.parte, p.video, p.versos, p.arquivo]), blocos.map(b => [b.parte, `v00${b.parte}`, [b.de, b.ate], `${b.slug}.mp4`]));
     assert.deepEqual(reg.tamanho, [1920, 1080]); assert.doesNotMatch(JSON.stringify(reg), new RegExp(tmp.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'o registro não leva caminho da máquina');
     assert.ok(!fs.existsSync(process.env.RENDER_TRAVA), 'a trava foi solta');
-    assert.equal(lerSerie(D).conteudo.capitulos[0].etapas.juntar, 'pronto', 'a página mostra o vídeo completo como pronto');
+    // juntado não é pronto: a finalização mostra a duração e os tempos, e o vídeo espera a pessoa assistir e aprovar
+    let cap = lerSerie(D).conteudo.capitulos[0]; assert.equal(cap.etapas.juntar, 'aprovar', 'o vídeo completo espera a aprovação de quem assistiu'); assert.equal(cap.etapas.publicar, 'espera');
+    assert.equal(cap.final.completo.segundos, Math.round(reg.duracao * 10) / 10); assert.deepEqual(cap.final.completo.tempos, ['0:00 Mosias 1:1–8 · O rei ensina os filhos', '0:02 Mosias 1:9–14 · O reino passa', '0:04 Mosias 1:15–18']);
+    marcarCompleto(motor, D, 'mosias-01'); cap = lerSerie(D).conteudo.capitulos[0]; assert.equal(cap.etapas.juntar, 'pronto'); assert.equal(cap.etapas.publicar, 'agendar', 'só o aprovado pode ganhar data');
 
     // 3. com a vinheta de abertura da série (um vídeo pronto na pasta dela): entra inteira antes da primeira parte, e os tempos andam com ela
     const vinheta = path.join(D, 'vinhetas', 'abertura.mp4'); fs.mkdirSync(path.dirname(vinheta), { recursive: true });
