@@ -92,7 +92,7 @@ test('juntar de verdade: três partes de mentira viram um vídeo só, na ordem, 
     const DUR = 2.4, fazer = (b, tam = '1920x1080') => { const pasta = pastaDoVideo(D, b.slug); fs.mkdirSync(pasta, { recursive: true });
       ff(['-f', 'lavfi', '-i', `color=c=${b.c}:s=${tam}:r=30:d=${DUR}`, '-f', 'lavfi', '-i', `sine=f=${b.hz}:d=${DUR}`, '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', path.join(pasta, `${b.slug}.mp4`)]); };
     for (const b of blocos) { fs.writeFileSync(path.join(D, 'entregas', '2-audios', `${String(b.audio).padStart(3, '0')}_${b.slug}.mp3`), `narração de mentira ${b.parte}`); fazer(b); }
-    const so = () => juntar('mosias-01', { serie: D, so: true });
+    const so = () => juntar('mosias-01', { serie: D, so: true, semCartoes: true });
 
     // 1. as recusas, uma de cada vez, até poder juntar
     assert.match((await so()).erros[0], /espera a aprovação/, 'divisão sem aprovar');
@@ -118,8 +118,10 @@ test('juntar de verdade: três partes de mentira viram um vídeo só, na ordem, 
     assert.ok(Math.abs(pode.duracao - 3 * DUR) < 0.2); assert.ok(pode.avisos.some(a => /sem fecho/.test(a)));
     assert.equal(lerSerie(D).conteudo.capitulos[0].etapas.juntar, 'juntar', 'a página mostra o botão Juntar');
 
+    // a série tem abertura (a vinheta do perfil) e ela ainda não foi montada: não junta sem ela, a não ser que se peça
+    assert.match((await juntar('mosias-01', { serie: D, so: true })).erros[0], /falta a vinheta \(abertura\) da série.*--sem-cartoes/);
     // 2. junta sem abertura nem fecho: a ordem (uma cor por parte), a duração somada, o volume acertado e os arquivos
-    const r = await juntar('mosias-01', { serie: D });
+    const r = await juntar('mosias-01', { serie: D, semCartoes: true });
     assert.equal(r.ok, true, JSON.stringify(r.erros));
     const pasta = pastaDoCompleto(D, 'mosias-01'), mp4 = path.join(pasta, 'mosias-01.mp4');
     assert.equal(r.saida, mp4); assert.deepEqual(fs.readdirSync(pasta).sort(), ['mosias-01-tempos.txt', 'mosias-01.json', 'mosias-01.mp4']);
@@ -133,7 +135,18 @@ test('juntar de verdade: três partes de mentira viram um vídeo só, na ordem, 
     assert.ok(!fs.existsSync(process.env.RENDER_TRAVA), 'a trava foi solta');
     assert.equal(lerSerie(D).conteudo.capitulos[0].etapas.juntar, 'pronto', 'a página mostra o vídeo completo como pronto');
 
-    // 3. com abertura e fecho (imagens do tamanho da tela): a duração e os tempos andam com a abertura
+    // 3. com a vinheta de abertura da série (um vídeo pronto na pasta dela): entra inteira antes da primeira parte, e os tempos andam com ela
+    const vinheta = path.join(D, 'vinhetas', 'abertura.mp4'); fs.mkdirSync(path.dirname(vinheta), { recursive: true });
+    ff(['-f', 'lavfi', '-i', 'color=c=white:s=1080x1920:r=30:d=2', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', vinheta]);
+    assert.match((await juntar('mosias-01', { serie: D, so: true })).erros[0], /a vinheta \(abertura\).*não serve para um vídeo horizontal: tamanho 1080×1920/, 'vinheta em pé num vídeo deitado');
+    ff(['-f', 'lavfi', '-i', 'color=c=white:s=1920x1080:r=30:d=2', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', vinheta]);
+    const comVinheta = await juntar('mosias-01', { serie: D });
+    assert.equal(comVinheta.ok, true, JSON.stringify(comVinheta.erros));
+    assert.ok(Math.abs(comVinheta.duracao - (3 * DUR + 2)) < 0.4, `duração ${comVinheta.duracao}`);
+    assert.deepEqual([1.0, 3.2, 5.6, 8.0].map(t => cor(mp4, t)), ['branco', 'vermelho', 'verde', 'azul'], 'a abertura vem antes da história');
+    assert.deepEqual(comVinheta.tempos.map(t => relogio(t.inicio)), ['0:00', '0:04', '0:06'], 'o primeiro capítulo começa em 0:00 e leva a abertura dentro');
+    assert.ok(Math.abs(JSON.parse(fs.readFileSync(path.join(pasta, 'mosias-01.json'), 'utf8')).abertura - 2) < 0.1);
+    // 3b. abertura e fecho dados na hora (imagens do tamanho da tela) valem mais que a vinheta
     const branca = path.join(tmp, 'abertura.png'), preta = path.join(tmp, 'fecho.png'), pequena = path.join(tmp, 'pequena.png');
     ff(['-f', 'lavfi', '-i', 'color=c=white:s=1920x1080', '-frames:v', '1', branca]); ff(['-f', 'lavfi', '-i', 'color=c=black:s=1920x1080', '-frames:v', '1', preta]); ff(['-f', 'lavfi', '-i', 'color=c=white:s=640x360', '-frames:v', '1', pequena]);
     assert.match((await juntar('mosias-01', { serie: D, abertura: pequena, so: true })).erros[0], /a imagem de abertura tem de ter 1920×1080/);

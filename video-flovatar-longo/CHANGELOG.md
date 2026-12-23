@@ -1,5 +1,16 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.2.0
+
+- **A abertura do vídeo juntado é a vinheta da série.** O livro se abrindo, em versão horizontal, entra antes da
+  primeira parte de todo capítulo. Ela é um vídeo pronto na pasta da série (`vinhetas/abertura.mp4`, o `"vinhetas"` do
+  perfil), montado por `node ferramentas/vinheta.mjs abertura <animação.mp4>`. Enquanto ela não existir, o juntar recusa;
+  `--sem-cartoes` junta sem abertura nem fecho.
+- `--abertura` e `--fecho` aceitam vídeo (mp4 na tela do formato, com som) além de imagem. A imagem do capítulo
+  (`historias/<capítulo>/abertura.png`) continua valendo mais que a vinheta da série.
+- Motor na marca `video-flovatar-v0.23.0` (as vinhetas). O fecho com a chamada para curtir e se inscrever é dos vídeos
+  curtos; as partes do vídeo longo não levam.
+
 ## 0.1.2
 
 - Motor na marca `video-flovatar-v0.22.2`: os rascunhos e os vereditos passam a ser de cada série. Os desta ficam em

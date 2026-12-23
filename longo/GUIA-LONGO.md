@@ -28,8 +28,13 @@ aqui. Este arquivo diz só o que é diferente quando a história é uma **parte*
 
 - `node longo/juntar.mjs <capítulo>` junta as partes prontas na ordem dos blocos. Ele recusa se a divisão não foi
   aprovada, se falta parte, se alguma está em produção ou se algum mp4 não é horizontal.
-- Abertura e fecho são imagens do tamanho da tela, opcionais: `historias/<capítulo>/abertura.png` e `fecho.png` (fotos do
-  palco do motor, no traço da série). O fecho segura a tela por alguns segundos: é onde o YouTube põe os vídeos sugeridos.
+- A abertura é a vinheta da série: o livro se abrindo, em horizontal, o mesmo vídeo em todo capítulo. Ela mora na pasta
+  da série (`vinhetas/abertura.mp4`) e o juntar a põe antes da primeira parte. O primeiro capítulo do YouTube começa em
+  0:00 e leva a abertura dentro. Monta-se com `node ferramentas/vinheta.mjs abertura <animação.mp4>`.
+- O fecho com a chamada (curtir, se inscrever) é dos vídeos curtos: as partes do vídeo longo não levam vinheta.
+- Um capítulo pode trocar a abertura ou ganhar um fecho: `historias/<capítulo>/abertura.png` e `fecho.png` (imagens do
+  tamanho da tela), ou `--abertura` e `--fecho` com uma imagem ou um mp4. Um fecho segura a tela por alguns segundos: é
+  onde o YouTube põe os vídeos sugeridos.
 - O vídeo sai em `entregas/4-completos/<livro>/cap-CC`, com a lista de tempos de cada bloco (os capítulos do vídeo, para a
   descrição do YouTube). Depois de juntar, um revisor assiste ao vídeo inteiro: as emendas, o volume e a legenda.
 - Parte refeita depois de juntar: a página mostra "Juntar de novo".

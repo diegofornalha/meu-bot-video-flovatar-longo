@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // longo/juntar.mjs — junta as partes prontas de um capítulo no vídeo completo, o que vai para o YouTube.
 //   node longo/juntar.mjs <capítulo> [--serie <pasta da série>] [--conferir]
-//        [--abertura <imagem>] [--fecho <imagem>] [--abertura-s 3] [--fecho-s 8] [--sem-cartoes]
+//        [--abertura <imagem ou mp4>] [--fecho <imagem ou mp4>] [--abertura-s 3] [--fecho-s 8] [--sem-cartoes]
 // É a etapa que os vídeos curtos não têm. O que ele faz, nesta ordem:
 //   1. RECUSA se a divisão do capítulo não está aprovada, se falta parte ou se alguma parte não está pronta (pronta é a do
 //      motor: fora de produção, com o mp4 na pasta dela; é a mesma conta que acende o botão Juntar na página), e se algum
 //      mp4 não é o do formato (h264, a tela do perfil, 30 quadros por segundo, com som);
-//   2. junta na ordem dos blocos de versículos. Abertura e fecho são imagens opcionais do tamanho da tela (fotos do palco
-//      do motor): historias/<capítulo>/abertura.png e fecho.png, ou as de --abertura e --fecho. O fecho dá ao YouTube os
-//      segundos da tela final (os vídeos sugeridos);
+//   2. junta na ordem dos blocos de versículos, com a abertura antes da primeira parte. A abertura é a vinheta da série
+//      (vinhetas/abertura.mp4 na pasta dela, o "vinhetas" do perfil: o mesmo vídeo em todo capítulo); um capítulo pode
+//      trocá-la ou ganhar um fecho com historias/<capítulo>/abertura.png e fecho.png (imagens do tamanho da tela), ou
+//      com --abertura e --fecho (imagem ou mp4). Um fecho dá ao YouTube os segundos da tela final (os vídeos sugeridos);
 //   3. acerta o volume: mede o conjunto e, fora de −14 LUFS (±0,5) ou com pico acima de −1,5 dBFS, aplica um ganho só,
 //      igual para o vídeo inteiro (cada parte já saiu do render nessa medida);
 //   4. confere o resultado com a mesma conferência do motor (tools/med.mjs) e a duração, que é a soma das partes;
@@ -146,7 +147,7 @@ const mp4sDe = d => { try { return fs.readdirSync(d).filter(a => a.endsWith('.mp
 export async function juntar(capitulo, { serie: dirDaSerie, abertura, fecho, aberturaS = ABERTURA_S, fechoS = FECHO_S, semCartoes = false, so = false, raiz = RAIZ, diz = () => {} } = {}) {
   let motor;
   try { motor = { ...(await import(path.join(raiz, 'video-flovatar', 'serie.mjs'))), ...(await import(path.join(raiz, 'video-flovatar', 'perfil.mjs'))),
-    ...(await import(path.join(raiz, 'video-flovatar', 'lib', 'formato.js'))), ...(await import(path.join(raiz, 'video-flovatar', 'tools', 'med.mjs'))) }; }
+    ...(await import(path.join(raiz, 'video-flovatar', 'lib', 'formato.js'))), ...(await import(path.join(raiz, 'video-flovatar', 'tools', 'med.mjs'))), ...(await import(path.join(raiz, 'video-flovatar', 'tools', 'vinheta.mjs'))) }; }
   catch (e) { return { ok: false, erros: [`o motor não está neste clone (${String(e.message).split('\n')[0].slice(0, 120)}): rode sh base.sh na raiz do repositório`] }; }
   if (!/^[a-z0-9]+(?:-[a-z]+)*-\d{2}$/.test(String(capitulo || ''))) return { ok: false, erros: ['diga o capítulo: livro-CC, como mosias-01'] };
   const perfil = motor.lerPerfil(), fmt = motor.FORMATOS[perfil.formato], tamanho = [fmt.W, fmt.H];
@@ -159,19 +160,32 @@ export async function juntar(capitulo, { serie: dirDaSerie, abertura, fecho, abe
     p.arquivo = path.join(pasta, mp4s[0]); const s = sonda(p.arquivo), ruim = problemasDaParte(s, tamanho);
     if (ruim.length) erros.push(`o mp4 da parte ${p.video} não serve: ${ruim.join('; ')}`); else p.duracao = s.duracao;
   }
-  // abertura e fecho: imagens do tamanho da tela (o combinado: historias/<capítulo>/abertura.png e fecho.png)
+  // abertura e fecho. Vale, nesta ordem: o arquivo dado (--abertura, --fecho), a imagem do capítulo
+  // (historias/<capítulo>/abertura.png, fecho.png) e a vinheta da série (o "vinhetas" do perfil: um vídeo pronto na pasta
+  // da série, o mesmo em todo capítulo). Imagem fica parada pelos segundos pedidos; vídeo entra inteiro, com o som dele.
   const cartao = (dado, nome, segundos) => {
-    const f = dado || path.join(raiz, 'historias', capitulo, `${nome}.png`); if (semCartoes || (!dado && !fs.existsSync(f))) return null;
-    if (!fs.existsSync(f)) { erros.push(`não achei a imagem de ${nome}: ${f}`); return null; }
-    const v = sonda(f).video; if (!v || v.width !== tamanho[0] || v.height !== tamanho[1]) { erros.push(`a imagem de ${nome} tem de ter ${tamanho[0]}×${tamanho[1]} (a tela do vídeo): ${path.basename(f)}${v ? ` tem ${v.width}×${v.height}` : ' não é imagem'}`); return null; }
+    if (semCartoes) return null;
+    let f = dado || path.join(raiz, 'historias', capitulo, `${nome}.png`);
+    if (!dado && !fs.existsSync(f)) {
+      try { const v = motor.vinhetaPronta(nome, { ...fmt, nome: perfil.formato }, { perfil, serie: D }); if (!v) return null; f = v.arquivo; }
+      catch (e) { erros.push(`${e.message.split('\n')[0]} (monte a vinheta, ou junte com --sem-cartoes)`); return null; }
+    }
+    if (!fs.existsSync(f)) { erros.push(`não achei ${/\.mp4$/i.test(f) ? 'o vídeo' : 'a imagem'} de ${nome}: ${f}`); return null; }
+    const s = sonda(f), v = s.video;
+    if (/\.mp4$/i.test(f)) {
+      const ruim = motor.problemasDaVinheta(s, tamanho); if (ruim.length) { erros.push(`o vídeo de ${nome} não serve: ${ruim.join('; ')}`); return null; }
+      return { arquivo: f, duracao: s.duracao };
+    }
+    if (!v || v.width !== tamanho[0] || v.height !== tamanho[1]) { erros.push(`a imagem de ${nome} tem de ter ${tamanho[0]}×${tamanho[1]} (a tela do vídeo): ${path.basename(f)}${v ? ` tem ${v.width}×${v.height}` : ' não é imagem'}`); return null; }
     return { arquivo: f, segundos: Math.min(20, Math.max(1, Number(segundos) || 0)) };
   };
   const ab = cartao(abertura, 'abertura', aberturaS), fe = cartao(fecho, 'fecho', fechoS);
   if (erros.length) return { ok: false, erros };
   // o nome do livro como a série escreve ("livros" no serie.json dos roteiros: { "1nefi": "1 Néfi", "mosias": "Mosias" })
   const nomes = (() => { try { return JSON.parse(fs.readFileSync(path.join(D, 'roteiros-virais', 'serie.json'), 'utf8')).livros || {}; } catch { return {}; } })();
-  const nome = nomeDoCapitulo(capitulo, nomes), esperado = (ab?.segundos || 0) + partes.reduce((s, p) => s + p.duracao, 0) + (fe?.segundos || 0);
-  const tempos = listaDeTempos(partes, { abertura: ab?.segundos || 0, capitulo: nome }), avisos = avisosDosTempos(tempos, esperado);
+  const dura = x => (x ? x.segundos || x.duracao : 0);   // imagem: os segundos pedidos; vídeo: a duração dele
+  const nome = nomeDoCapitulo(capitulo, nomes), esperado = dura(ab) + partes.reduce((s, p) => s + p.duracao, 0) + dura(fe);
+  const tempos = listaDeTempos(partes, { abertura: dura(ab), capitulo: nome }), avisos = avisosDosTempos(tempos, esperado);
   if (!fe) avisos.push('sem fecho: a tela final do YouTube (vídeos sugeridos) pede de 5 a 20 s no fim do vídeo');
   if (so) return { ok: true, so: true, capitulo, nome, partes, tempos, duracao: esperado, avisos, abertura: !!ab, fecho: !!fe };
 
@@ -181,7 +195,8 @@ export async function juntar(capitulo, { serie: dirDaSerie, abertura, fecho, abe
     diz(`medindo o volume das ${partes.length} partes`);
     const som = medirSom(partes.map(p => p.arquivo)), ganho = ganhoPara(som.lufs, som.pico);
     diz(`juntando ${partes.length} partes${ab ? ', com abertura' : ''}${fe ? ' e fecho' : ''} (${relogio(esperado)})${ganho ? `, ganho de ${ganho} dB` : ''}`);
-    const segmentos = [...(ab ? [ab] : []), ...partes.map(p => ({ arquivo: p.arquivo })), ...(fe ? [fe] : [])];
+    const seg = x => (x.segundos ? x : { arquivo: x.arquivo });   // a vinheta em vídeo entra como uma parte: inteira, com o som dela
+    const segmentos = [...(ab ? [seg(ab)] : []), ...partes.map(p => ({ arquivo: p.arquivo })), ...(fe ? [seg(fe)] : [])];
     const r = roda('ffmpeg', argsDeJuntar({ segmentos, tamanho, ganho, saida: novo, crf: Number(process.env.JUNTAR_CRF) || 18 }));
     if (r.status !== 0) { fs.rmSync(novo, { force: true }); return { ok: false, erros: [`o ffmpeg não juntou: ${(r.stderr || '').trim().split('\n').pop()?.slice(0, 200) || `saiu com ${r.status}`}`] }; }
     // a conferência do motor (a mesma do vídeo de cada parte) e a duração, que é a soma
@@ -194,7 +209,7 @@ export async function juntar(capitulo, { serie: dirDaSerie, abertura, fecho, abe
     if (ruim.length) { fs.rmSync(novo, { force: true }); return { ok: false, erros: ruim.map(x => `o vídeo juntado não passou na conferência: ${x}`) }; }
     fs.renameSync(novo, saida);
     fs.writeFileSync(path.join(pasta, `${capitulo}-tempos.txt`), textoDosTempos(tempos));
-    const registro = { capitulo, nome, feito: new Date().toISOString(), duracao: Math.round(s.duracao * 100) / 100, tamanho, lufs, pico, ganho, abertura: ab ? ab.segundos : 0, fecho: fe ? fe.segundos : 0,
+    const registro = { capitulo, nome, feito: new Date().toISOString(), duracao: Math.round(s.duracao * 100) / 100, tamanho, lufs, pico, ganho, abertura: Math.round(dura(ab) * 100) / 100, fecho: Math.round(dura(fe) * 100) / 100,
       partes: partes.map((p, i) => ({ parte: p.parte, video: p.video, versos: p.versos, titulo: p.titulo, arquivo: path.basename(p.arquivo), inicio: Math.round(tempos[i].inicio * 100) / 100, duracao: Math.round(p.duracao * 100) / 100 })) };
     fs.writeFileSync(path.join(pasta, `${capitulo}.json`), JSON.stringify(registro, null, 1) + '\n');
     return { ok: true, capitulo, nome, saida, pasta, tempos, duracao: s.duracao, lufs, pico, ganho, avisos, partes };
@@ -204,7 +219,7 @@ export async function juntar(capitulo, { serie: dirDaSerie, abertura, fecho, abe
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), pos = [], opt = {};
   for (let i = 0; i < a.length; i++) { const m = /^--([a-z-]+)$/.exec(a[i]); if (!m) pos.push(a[i]); else if (['conferir', 'sem-cartoes'].includes(m[1])) opt[m[1]] = true; else opt[m[1]] = a[++i]; }
-  if (pos.length !== 1) { console.error('uso: node longo/juntar.mjs <capítulo, como mosias-01> [--serie <pasta>] [--conferir] [--abertura <imagem>] [--fecho <imagem>] [--abertura-s 3] [--fecho-s 8] [--sem-cartoes]'); process.exit(2); }
+  if (pos.length !== 1) { console.error('uso: node longo/juntar.mjs <capítulo, como mosias-01> [--serie <pasta>] [--conferir] [--abertura <imagem ou mp4>] [--fecho <imagem ou mp4>] [--abertura-s 3] [--fecho-s 8] [--sem-cartoes]'); process.exit(2); }
   const r = await juntar(pos[0], { serie: opt.serie, abertura: opt.abertura, fecho: opt.fecho, aberturaS: opt['abertura-s'] ?? ABERTURA_S, fechoS: opt['fecho-s'] ?? FECHO_S, semCartoes: !!opt['sem-cartoes'], so: !!opt.conferir, diz: t => console.log(t) });
   if (!r.ok) { for (const e of r.erros) console.log(`✗ ${e}`); process.exit(1); }
   if (r.so) console.log(`dá para juntar ${r.nome}: ${r.partes.length} partes, ${relogio(r.duracao)}${r.abertura ? ', com abertura' : ''}${r.fecho ? ', com fecho' : ''}`);
