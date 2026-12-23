@@ -3,6 +3,7 @@
   "marca": "· Longos (horizontal)",
   "formato": "horizontal",
   "serie": "~/Desktop/vídeos/flovatar-longo",
+  "cache": "~/.cache/videos-flovatar-longo",
   "nomeDaSerie": "da série de vídeos longos do Flovatar (O Livro de Mórmon, horizontal)",
   "caminho": "Dos versículos ao vídeo completo",
   "contagem": "partes feitas",

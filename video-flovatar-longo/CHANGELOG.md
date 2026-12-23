@@ -1,5 +1,11 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.1.2
+
+- Motor na marca `video-flovatar-v0.22.2`: os rascunhos e os vereditos passam a ser de cada série. Os desta ficam em
+  `~/.cache/videos-flovatar-longo` (o `"cache"` do perfil), e não se misturam com os dos vídeos curtos, que usam os
+  mesmos números vNNN.
+
 ## 0.1.1
 
 - O pedido de dividir o capítulo fala do tamanho certo de cada parte (mais ou menos o de um vídeo curto; os limites são

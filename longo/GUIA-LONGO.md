@@ -34,6 +34,13 @@ aqui. Este arquivo diz só o que é diferente quando a história é uma **parte*
   descrição do YouTube). Depois de juntar, um revisor assiste ao vídeo inteiro: as emendas, o volume e a legenda.
 - Parte refeita depois de juntar: a página mostra "Juntar de novo".
 
+## Os rascunhos
+
+Os números vNNN desta série são os mesmos dos vídeos curtos (v001, v002…), mas são outros vídeos. Por isso os rascunhos,
+os vereditos e as medidas daqui ficam em `~/.cache/videos-flovatar-longo`, e não na pasta dos curtos. As ferramentas
+já usam a pasta certa; quem passa um scratch a um agente passa uma subpasta dela. No pedido e no relatório, diga sempre
+"a parte vNNN da série de vídeos longos".
+
 ## O que não muda
 
 A auditoria, a conferência do mp4, o revisor independente, Deus só como luz, nenhuma violência na tela, a narração
