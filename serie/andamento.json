@@ -102,6 +102,7 @@
    {
     "video": "v001",
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "mp3": "001_mosias-01-p1-benjamim-ensina-os-filhos.mp3",
     "capitulo": "mosias-01",
     "parte": 1,
     "versos": [
@@ -119,6 +120,7 @@
    {
     "video": "v002",
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "mp3": "002_mosias-01-p2-examinem-os-registros.mp3",
     "capitulo": "mosias-01",
     "parte": 2,
     "versos": [
@@ -172,6 +174,7 @@
    {
     "video": "v005",
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "mp3": "005_mosias-01-p0-antes-de-mosias.mp3",
     "capitulo": "mosias-01",
     "parte": 0,
     "recap": true,
@@ -236,5 +239,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T17:07:19.136Z"
+ "geradoEm": "2026-12-23T21:25:46.357Z"
 }
