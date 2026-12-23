@@ -77,14 +77,12 @@
    "definido": 5
   },
   "texto": {
-   "gerado": 4,
-   "gerar": 1
+   "gerado": 5
   },
   "audio": {
    "aprovado": 1,
    "aprovar": 1,
-   "narrar": 2,
-   "falta": 1
+   "narrar": 3
   },
   "video": {
    "falta": 1,
@@ -172,8 +170,8 @@
     "titulo": "Antes de Mosias: as Palavras de Mórmon",
     "etapas": {
      "versiculos": "definido",
-     "texto": "gerar",
-     "audio": "falta",
+     "texto": "gerado",
+     "audio": "narrar",
      "video": "espera"
     }
    }
@@ -218,5 +216,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:40:00.478Z"
+ "geradoEm": "2026-12-23T16:41:51.751Z"
 }
