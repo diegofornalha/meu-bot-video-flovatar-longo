@@ -65,12 +65,13 @@
    "definido": 4
   },
   "texto": {
-   "gerado": 1,
-   "gerar": 3
+   "gerado": 2,
+   "gerar": 2
   },
   "audio": {
    "aprovar": 1,
-   "falta": 3
+   "narrar": 1,
+   "falta": 2
   },
   "video": {
    "espera": 4
@@ -106,8 +107,8 @@
     "titulo": "Benjamim manda os filhos examinarem os registros",
     "etapas": {
      "versiculos": "definido",
-     "texto": "gerar",
-     "audio": "falta",
+     "texto": "gerado",
+     "audio": "narrar",
      "video": "espera"
     }
    },
@@ -187,5 +188,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:31:27.143Z"
+ "geradoEm": "2026-12-23T16:32:47.142Z"
 }
