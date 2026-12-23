@@ -47,20 +47,106 @@
   }
  },
  "conteudo": {
-  "total": 0,
-  "versiculos": {},
-  "texto": {},
-  "audio": {},
-  "video": {},
-  "historias": [],
+  "total": 4,
+  "versiculos": {
+   "aprovar": 4
+  },
+  "texto": {
+   "espera": 4
+  },
+  "audio": {
+   "falta": 4
+  },
+  "video": {
+   "espera": 4
+  },
+  "historias": [
+   {
+    "video": "v001",
+    "slug": "mosias-01-p1-benjamim-ensina-os-filhos",
+    "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "capitulo": "mosias-01",
+    "parte": 1,
+    "versos": [
+     1,
+     4
+    ],
+    "titulo": "O rei Benjamim ensina os filhos e fala das placas de latão",
+    "etapas": {
+     "versiculos": "aprovar",
+     "texto": "espera",
+     "audio": "falta",
+     "video": "espera"
+    }
+   },
+   {
+    "video": "v002",
+    "slug": "mosias-01-p2-examinem-os-registros",
+    "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "capitulo": "mosias-01",
+    "parte": 2,
+    "versos": [
+     5,
+     8
+    ],
+    "titulo": "Benjamim manda os filhos examinarem os registros",
+    "etapas": {
+     "versiculos": "aprovar",
+     "texto": "espera",
+     "audio": "falta",
+     "video": "espera"
+    }
+   },
+   {
+    "video": "v003",
+    "slug": "mosias-01-p3-mosias-vai-ser-o-rei",
+    "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "capitulo": "mosias-01",
+    "parte": 3,
+    "versos": [
+     9,
+     14
+    ],
+    "titulo": "Benjamim envelhece e avisa Mosias que ele vai ser o rei",
+    "etapas": {
+     "versiculos": "aprovar",
+     "texto": "espera",
+     "audio": "falta",
+     "video": "espera"
+    }
+   },
+   {
+    "video": "v004",
+    "slug": "mosias-01-p4-o-reino-e-os-registros",
+    "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "capitulo": "mosias-01",
+    "parte": 4,
+    "versos": [
+     15,
+     18
+    ],
+    "titulo": "Mosias fica encarregado do reino, das placas, da espada e da esfera",
+    "etapas": {
+     "versiculos": "aprovar",
+     "texto": "espera",
+     "audio": "falta",
+     "video": "espera"
+    }
+   }
+  ],
   "capitulos": [
    {
     "id": "mosias-01",
-    "versiculos": null,
-    "partes": [],
+    "versiculos": 18,
+    "partes": [
+     "v001",
+     "v002",
+     "v003",
+     "v004"
+    ],
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
     "etapas": {
-     "versiculos": "dividir",
+     "versiculos": "aprovar",
      "juntar": "espera",
      "publicar": "espera"
     }
@@ -87,5 +173,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T07:11:30.857Z"
+ "geradoEm": "2026-12-23T07:23:33.418Z"
 }
