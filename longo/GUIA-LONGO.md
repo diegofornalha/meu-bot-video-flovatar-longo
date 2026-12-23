@@ -46,6 +46,11 @@ aqui. Este arquivo diz só o que é diferente quando a história é uma **parte*
 - O vídeo sai em `entregas/4-completos/<livro>/cap-CC`, com a lista de tempos de cada bloco (os capítulos do vídeo, para a
   descrição do YouTube). Depois de juntar, um revisor assiste ao vídeo inteiro: as emendas, o volume e a legenda.
 - Parte refeita depois de juntar: a página mostra "Juntar de novo".
+- **Juntado não é pronto.** O vídeo completo espera a pessoa assistir: na página, o bloco da Finalização do capítulo
+  mostra a duração, a lista de tempos e o botão **Aprovado**. Pela linha de comando:
+  `node video-flovatar/serie.mjs completo <capítulo> aprovado` (ou `desmarcar`). Só o aprovado pode ganhar data no
+  YouTube. Quem aprova é sempre a pessoa: o revisor dá o parecer, não a aprovação. Juntar de novo pede a aprovação
+  outra vez (a marca vale para aquele arquivo).
 
 ## Os rascunhos
 

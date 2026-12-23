@@ -1,5 +1,15 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.5.0
+
+- **Finalização.** A etapa 5 deixou de se chamar Juntar e virou **Finalização**. Debaixo da tabela, cada capítulo tem o
+  bloco dela: a ordem em que os pedaços entram no vídeo completo (recapitulação, abertura e partes), o que falta em
+  cada um, a duração prevista e o botão Juntar quando todas as partes estão prontas.
+- **Você assiste e aprova o vídeo completo.** Depois de juntado, o bloco mostra a duração, a lista de tempos para a
+  descrição do YouTube, o botão que abre a pasta e o **Aprovado**. Só o vídeo aprovado libera o Agendar. Se as partes
+  forem juntadas de novo, a aprovação é pedida outra vez.
+- Motor na marca `video-flovatar-v0.26.0`.
+
 ## 0.4.1
 
 - **Conserto: o tempo de cada palavra da narração.** O `base.sh` não trazia a pasta `narrador` do motor, e a montagem
