@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { nomeDoCapitulo, relogio, ganhoPara, listaDeTempos, textoDosTempos, avisosDosTempos, recusas, argsDeJuntar, problemasDaParte, juntar } from '../longo/juntar.mjs';
+import { nomeDoCapitulo, relogio, ganhoPara, listaDeTempos, textoDosTempos, avisosDosTempos, recusas, argsDeJuntar, problemasDaParte, juntar, ordemDoVideo } from '../longo/juntar.mjs';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const temMotor = fs.existsSync(path.join(RAIZ, 'video-flovatar', 'serie.mjs'));
@@ -39,6 +39,13 @@ test('os capítulos do vídeo: a abertura fica dentro do primeiro, e cada parte 
   assert.deepEqual(avisosDosTempos(t, 226.4), []);
   assert.equal(avisosDosTempos(t.slice(0, 2), 138.4).length, 1, 'menos de três: o YouTube não mostra');
   assert.match(avisosDosTempos(listaDeTempos([{ ...partes[0], duracao: 4 }, partes[1], partes[2]], { capitulo: 'Mosias 1' }), 149)[0], /10 s ou mais \(parte 1\)/);
+  // com recapitulação: ela é o primeiro capítulo, e a abertura fica dentro do capítulo da parte 1, que começa onde a abertura começa
+  const recap = { parte: 0, video: 'v004', recap: true, titulo: 'Antes de Mosias', duracao: 25 }, r = listaDeTempos([recap, ...partes], { abertura: 9, capitulo: 'Mosias 1' });
+  assert.deepEqual(r.map(x => x.inicio), [0, 25, 104.4, 169.4]);
+  assert.equal(textoDosTempos(r).split('\n')[0], '0:00 Recapitulação · Antes de Mosias'); assert.equal(textoDosTempos(r).split('\n')[1], '0:25 Mosias 1:1–8 · O rei ensina os filhos');
+  const ab = { arquivo: 'abertura.mp4', duracao: 9 }, fe = { arquivo: 'fecho.png', segundos: 8 };
+  assert.deepEqual(ordemDoVideo([recap, ...partes], ab, fe).map(x => x.video || x.arquivo), ['v004', 'abertura.mp4', 'v001', 'v002', 'v003', 'fecho.png']);
+  assert.deepEqual(ordemDoVideo(partes, ab, null).map(x => x.video || x.arquivo), ['abertura.mp4', 'v001', 'v002', 'v003']);
 });
 
 test('as recusas: sem divisão aprovada e sem todas as partes prontas, não junta', () => {
@@ -161,5 +168,19 @@ test('juntar de verdade: três partes de mentira viram um vídeo só, na ordem, 
     // 4. uma parte refeita depois de juntar: a página pede para juntar de novo
     const depois = new Date(Date.now() + 60000); fs.utimesSync(p2, depois, depois);
     assert.equal(lerSerie(D).conteudo.capitulos[0].etapas.juntar, 'antigo');
+
+    // 5. a divisão ganha a recapitulação (a parte 0): pede a aprovação de novo, e o vídeo passa a ser recapitulação, abertura, partes
+    const rec = { parte: 0, audio: 4, slug: 'mosias-01-p0-antes-de-mosias', titulo: 'Antes de Mosias', c: 'white', hz: 660 };
+    const jd = JSON.parse(fs.readFileSync(arq, 'utf8')); fs.writeFileSync(arq, JSON.stringify({ ...jd, recapitulacao: { audio: 4, slug: rec.slug, titulo: rec.titulo, fonte: 'palavrasdemormon-01' } }));
+    assert.match((await juntar('mosias-01', { serie: D, so: true })).erros[0], /ainda espera a aprovação/);
+    aprovarBlocos(D, 'mosias-01');
+    fs.writeFileSync(path.join(D, 'entregas', '2-audios', `004_${rec.slug}.mp3`), 'narração de mentira da recapitulação');
+    assert.match((await juntar('mosias-01', { serie: D, so: true })).erros[0], /v004.*ainda não está pronta/);
+    fazer(rec);
+    const cr = await juntar('mosias-01', { serie: D });
+    assert.equal(cr.ok, true, JSON.stringify(cr.erros));
+    assert.ok(Math.abs(cr.duracao - (4 * DUR + 2)) < 0.5, `duração ${cr.duracao}`);
+    assert.deepEqual(cr.tempos.map(t => [relogio(t.inicio), t.rotulo.split(' · ')[0]]), [['0:00', 'Recapitulação'], ['0:02', 'Mosias 1:1–8'], ['0:06', 'Mosias 1:9–14'], ['0:09', 'Mosias 1:15–18']]);
+    assert.deepEqual([1.0, 3.4, 5.6, 8.0, 10.4].map(t => cor(mp4, t)), ['branco', 'branco', 'vermelho', 'verde', 'azul'], 'recapitulação, abertura e as partes');
   } finally { delete process.env.RENDER_TRAVA; fs.rmSync(tmp, { recursive: true, force: true }); }
 });

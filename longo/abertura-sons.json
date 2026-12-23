@@ -1,0 +1,18 @@
+[
+ {"t": 0.20, "tipo": "brilho", "g": 0.45},
+ {"t": 1.45, "tipo": "sopro", "g": 1.5},
+ {"t": 2.75, "tipo": "sopro", "g": 0.9},
+ {"t": 3.00, "tipo": "sopro", "g": 0.9},
+ {"t": 3.05, "tipo": "baque", "g": 0.9},
+ {"t": 3.22, "tipo": "sopro", "g": 0.9},
+ {"t": 3.53, "tipo": "tique", "g": 0.8},
+ {"t": 3.77, "tipo": "tique", "g": 0.8},
+ {"t": 4.00, "tipo": "tique", "g": 0.8},
+ {"t": 4.07, "tipo": "brilho", "g": 1.1},
+ {"t": 4.30, "tipo": "pop", "g": 0.9},
+ {"t": 4.60, "tipo": "pop", "g": 1.0},
+ {"t": 4.90, "tipo": "pop", "g": 1.0},
+ {"t": 5.20, "tipo": "brilho", "g": 0.7},
+ {"t": 6.60, "tipo": "sopro", "g": 1.0},
+ {"t": 7.90, "tipo": "brilho", "g": 1.0}
+]
