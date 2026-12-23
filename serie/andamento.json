@@ -92,11 +92,13 @@
    "gerado": 5
   },
   "audio": {
-   "aprovar": 3,
-   "narrar": 2
+   "aprovar": 2,
+   "narrar": 2,
+   "aprovado": 1
   },
   "video": {
-   "espera": 5
+   "espera": 4,
+   "falta": 1
   },
   "historias": [
    {
@@ -174,7 +176,6 @@
    {
     "video": "v005",
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
-    "mp3": "005_mosias-01-p0-antes-de-mosias.mp3",
     "capitulo": "mosias-01",
     "parte": 0,
     "recap": true,
@@ -183,8 +184,8 @@
     "etapas": {
      "versiculos": "definido",
      "texto": "gerado",
-     "audio": "aprovar",
-     "video": "espera"
+     "audio": "aprovado",
+     "video": "falta"
     }
    }
   ],
@@ -239,5 +240,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T21:25:46.357Z"
+ "geradoEm": "2026-12-23T22:28:24.103Z"
 }
