@@ -1,5 +1,13 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.5.1
+
+- **Ouvir e Aprovado, lado a lado.** O mp3 que espera você tem dois botões na tabela e na Finalização, no lugar da frase
+  "espera você ouvir e aprovar": o **Ouvir** (no computador da série toca na página; no app abre a pasta dos áudios e
+  mostra o nome do mp3) e o **Aprovado**.
+- O recado dos botões aparece mesmo com a tabela fechada, e a página rola até ele.
+- Motor na marca `video-flovatar-v0.27.0`.
+
 ## 0.5.0
 
 - **Finalização.** A etapa 5 deixou de se chamar Juntar e virou **Finalização**. Debaixo da tabela, cada capítulo tem o
