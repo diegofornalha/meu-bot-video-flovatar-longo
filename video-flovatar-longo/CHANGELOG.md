@@ -1,5 +1,12 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.5.2
+
+- **Ouvir abre uma caixa.** O Ouvir do mp3 que espera você abre uma caixa com o tocador, o **Aprovado** e o **Fechar**:
+  dá para aprovar ali, depois de ouvir, ou fechar e aprovar pelo Aprovado da linha. No app, quem toca é o próprio app
+  (ele precisa estar numa versão que toca áudio; senão o recado mostra o botão da pasta).
+- Motor na marca `video-flovatar-v0.28.0`.
+
 ## 0.5.1
 
 - **Ouvir e Aprovado, lado a lado.** O mp3 que espera você tem dois botões na tabela e na Finalização, no lugar da frase
