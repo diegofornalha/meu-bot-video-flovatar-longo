@@ -9,6 +9,7 @@
   "contagem": "partes feitas",
   "completa": "As {n} partes estão feitas, e os capítulos estão juntados e com data no YouTube.",
   "youtube": "capitulo",
+  "vinhetas": { "abertura": "vinhetas/abertura.mp4" },
   "comandos": {
     "juntar": "node {dir}/motor/longo/juntar.mjs"
   },

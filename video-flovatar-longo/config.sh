@@ -4,7 +4,7 @@ PORTA=${PORTA_DE_TESTE:-8887}
 PRODUTO=meu-bot-video-flovatar-longo
 # O motor: o repositório meu-bot-video-flovatar (o dos vídeos curtos), fixado na marca testada. Este repositório não tem
 # cópia de nada dele: melhoria que serve aos dois formatos entra lá, e aqui só muda esta linha.
-MOTOR_TAG=video-flovatar-v0.22.2
+MOTOR_TAG=video-flovatar-v0.23.0
 MOTOR_URL=${MOTOR_URL:-https://github.com/diegofornalha/meu-bot-video-flovatar}
 FONTES=${MEU_BOT_VIDEO_FONTES:-$HOME/.local/share/meu-bot-video/fontes}
 MOTOR_DIR=${MOTOR_DIR:-$FONTES/meu-bot-video-flovatar-$MOTOR_TAG}
