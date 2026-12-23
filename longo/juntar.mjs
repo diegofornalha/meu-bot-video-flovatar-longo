@@ -6,7 +6,8 @@
 //   1. RECUSA se a divisão do capítulo não está aprovada, se falta parte ou se alguma parte não está pronta (pronta é a do
 //      motor: fora de produção, com o mp4 na pasta dela; é a mesma conta que acende o botão Juntar na página), e se algum
 //      mp4 não é o do formato (h264, a tela do perfil, 30 quadros por segundo, com som);
-//   2. junta na ordem dos blocos de versículos, com a abertura antes da primeira parte. A abertura é a vinheta da série
+//   2. junta na ordem do vídeo: a recapitulação (a parte 0, se a divisão tem), a abertura e as partes, na ordem dos blocos
+//      de versículos. A abertura é a vinheta da série
 //      (vinhetas/abertura.mp4 na pasta dela, o "vinhetas" do perfil: o mesmo vídeo em todo capítulo); um capítulo pode
 //      trocá-la ou ganhar um fecho com historias/<capítulo>/abertura.png e fecho.png (imagens do tamanho da tela), ou
 //      com --abertura e --fecho (imagem ou mp4). Um fecho dá ao YouTube os segundos da tela final (os vídeos sugeridos);
@@ -47,11 +48,12 @@ export function recusas(serie, capitulo) {
   const hs = serie.conteudo.historias || [], faltam = c.partes.filter(p => hs.find(h => h.video === p)?.etapas?.video !== 'pronto');
   return faltam.length ? [`${faltam.length === 1 ? 'a parte' : 'as partes'} ${faltam.join(', ')} de ${capitulo} ainda não ${faltam.length === 1 ? 'está pronta' : 'estão prontas'} (pronta = fora de produção, com o mp4 na pasta dela)`] : [];
 }
-/** As partes do capítulo, na ordem dos blocos: [{ video, parte, versos, titulo, slug }]. */
+/** As partes do capítulo, na ordem do vídeo: a recapitulação (se houver, com recap: true) e depois os blocos: [{ video, parte, versos, titulo, slug }]. */
 export function partesDe(serie, capitulo) {
   const c = serie.conteudo.capitulos.find(x => x.id === capitulo), hs = serie.conteudo.historias, itens = serie.itens || [];
   return c.partes.map(v => { const h = hs.find(x => x.video === v), i = itens.find(x => x.video === v);
-    return { video: v, parte: h.parte, versos: h.versos, titulo: h.titulo || '', slug: i?.slug ?? h.slug }; });
+    return { video: v, parte: h.parte, versos: h.versos, titulo: h.titulo || '', slug: i?.slug ?? h.slug, ...(h.recap ? { recap: true } : {}) }; })
+    .sort((a, b) => (b.recap ? 1 : 0) - (a.recap ? 1 : 0));
 }
 /** O que há de errado no mp4 de uma parte, pelo que o ffprobe disse (lista vazia = serve). */
 export function problemasDaParte({ video, audio, duracao }, [W, H]) {
@@ -71,15 +73,23 @@ export function ganhoPara(lufs, pico) {
   if (Number.isFinite(pico)) g = Math.min(g, PICO_MAX - pico);
   return Math.abs(g) < 0.05 ? 0 : Math.round(g * 10) / 10;
 }
-/** Os capítulos do vídeo: o começo de cada parte. A abertura fica dentro do primeiro (o YouTube exige o primeiro em 0:00). */
+/**
+ * Os capítulos do vídeo: o começo de cada parte. A ordem do vídeo é recapitulação (se houver), abertura, partes. A
+ * recapitulação é o primeiro capítulo (0:00); a abertura fica dentro do capítulo da primeira parte, que começa onde a
+ * abertura começa (sem recapitulação, em 0:00, como o YouTube exige do primeiro).
+ */
 export function listaDeTempos(partes, { abertura = 0, capitulo = '' } = {}) {
-  let t = abertura;
-  return partes.map((p, i) => {
-    const inicio = i === 0 ? 0 : t, [de, ate] = p.versos || []; t += p.duracao;
-    const ref = Number.isInteger(de) ? `${capitulo}:${de}${ate > de ? `–${ate}` : ''}` : `${capitulo}, parte ${p.parte}`;
+  let t = 0, entrou = false;
+  return partes.map(p => {
+    const inicio = t, [de, ate] = p.versos || [];
+    if (!p.recap && !entrou) { t += abertura; entrou = true; }
+    t += p.duracao;
+    const ref = p.recap ? 'Recapitulação' : Number.isInteger(de) ? `${capitulo}:${de}${ate > de ? `–${ate}` : ''}` : `${capitulo}, parte ${p.parte}`;
     return { parte: p.parte, video: p.video, inicio, rotulo: p.titulo ? `${ref} · ${p.titulo}` : ref };
   });
 }
+/** A ordem dos trechos do vídeo: a recapitulação, a abertura, as partes e o fecho. */
+export const ordemDoVideo = (partes, ab, fe) => [...partes.filter(p => p.recap), ...(ab ? [ab] : []), ...partes.filter(p => !p.recap), ...(fe ? [fe] : [])];
 export const textoDosTempos = tempos => tempos.map(t => `${relogio(t.inicio)} ${t.rotulo}`).join('\n') + '\n';
 /** O YouTube só mostra os capítulos com três ou mais trechos, cada um com 10 s ou mais. */
 export function avisosDosTempos(tempos, total) {
@@ -196,7 +206,7 @@ export async function juntar(capitulo, { serie: dirDaSerie, abertura, fecho, abe
     const som = medirSom(partes.map(p => p.arquivo)), ganho = ganhoPara(som.lufs, som.pico);
     diz(`juntando ${partes.length} partes${ab ? ', com abertura' : ''}${fe ? ' e fecho' : ''} (${relogio(esperado)})${ganho ? `, ganho de ${ganho} dB` : ''}`);
     const seg = x => (x.segundos ? x : { arquivo: x.arquivo });   // a vinheta em vídeo entra como uma parte: inteira, com o som dela
-    const segmentos = [...(ab ? [seg(ab)] : []), ...partes.map(p => ({ arquivo: p.arquivo })), ...(fe ? [seg(fe)] : [])];
+    const segmentos = ordemDoVideo(partes, ab, fe).map(x => (x === ab || x === fe ? seg(x) : { arquivo: x.arquivo }));
     const r = roda('ffmpeg', argsDeJuntar({ segmentos, tamanho, ganho, saida: novo, crf: Number(process.env.JUNTAR_CRF) || 18 }));
     if (r.status !== 0) { fs.rmSync(novo, { force: true }); return { ok: false, erros: [`o ffmpeg não juntou: ${(r.stderr || '').trim().split('\n').pop()?.slice(0, 200) || `saiu com ${r.status}`}`] }; }
     // a conferência do motor (a mesma do vídeo de cada parte) e a duração, que é a soma

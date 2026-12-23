@@ -1,5 +1,15 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.3.0
+
+- **Recapitulação.** O vídeo de um capítulo pode começar com um trecho curto (uns 20 a 30 s) que resume o capítulo de
+  onde a história vem. Ela é a parte 0 da divisão (`"recapitulacao"` no arquivo dos blocos), feita como qualquer parte:
+  texto, áudio e vídeo. A ordem do vídeo juntado passa a ser recapitulação, abertura e partes; na lista de tempos do
+  YouTube ela é o primeiro capítulo.
+- **A abertura tem som.** A vinheta do livro se abrindo leva uma trilha de efeitos no tempo da animação (a capa abre, as
+  folhas viram, a história sobe). As deixas estão em `longo/abertura-sons.json`.
+- Motor na marca `video-flovatar-v0.24.0`.
+
 ## 0.2.0
 
 - **A abertura do vídeo juntado é a vinheta da série.** O livro se abrindo, em versão horizontal, entra antes da

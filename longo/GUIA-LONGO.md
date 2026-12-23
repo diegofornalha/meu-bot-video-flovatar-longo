@@ -31,7 +31,15 @@ aqui. Este arquivo diz só o que é diferente quando a história é uma **parte*
 - A abertura é a vinheta da série: o livro se abrindo, em horizontal, o mesmo vídeo em todo capítulo. Ela mora na pasta
   da série (`vinhetas/abertura.mp4`) e o juntar a põe antes da primeira parte. O primeiro capítulo do YouTube começa em
   0:00 e leva a abertura dentro. Monta-se com `node ferramentas/vinheta.mjs abertura <animação.mp4>`.
-- O fecho com a chamada (curtir, se inscrever) é dos vídeos curtos: as partes do vídeo longo não levam vinheta.
+  O som dela é uma trilha de efeitos sintetizada, no tempo da animação: as deixas estão em `longo/abertura-sons.json`.
+  Para refazer: `python3 ferramentas/efeitos.py longo/abertura-sons.json 9 <efeitos.wav>` e depois
+  `node ferramentas/vinheta.mjs abertura <animação.mp4> --som <efeitos.wav>`.
+- A recapitulação, quando o capítulo tem, vem antes da abertura. É a parte 0 da divisão (`"recapitulacao"`: o número da
+  narração, o slug `<capítulo>-p0-…`, o título e a `fonte`, que é o capítulo resumido). Faz-se como qualquer parte, só
+  que curta (20 a 30 s) e sem versículo a versículo: resume de onde a história vem, sem adiantar nada do capítulo. Na
+  cena, reaproveite o elenco e os cenários do capítulo resumido; a referência na tela é a dele.
+- O fecho com a chamada (curtir, se inscrever) é dos vídeos curtos: o vídeo longo não termina com chamada, e as partes
+  não levam vinheta.
 - Um capítulo pode trocar a abertura ou ganhar um fecho: `historias/<capítulo>/abertura.png` e `fecho.png` (imagens do
   tamanho da tela), ou `--abertura` e `--fecho` com uma imagem ou um mp4. Um fecho segura a tela por alguns segundos: é
   onde o YouTube põe os vídeos sugeridos.
