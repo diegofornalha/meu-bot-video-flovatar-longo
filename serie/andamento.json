@@ -1,0 +1,91 @@
+{
+ "ok": true,
+ "dir": "~/Desktop/vídeos/flovatar-longo",
+ "tipo": "longos",
+ "itens": [],
+ "resumo": {
+  "total": 0,
+  "prontos": 0,
+  "andamento": 0,
+  "comVideo": 0,
+  "fila": 0,
+  "ultimoPronto": null,
+  "buracos": [],
+  "feitos": 0,
+  "porcento": 0,
+  "inicio": "2026-12-23T07:07:42.000Z",
+  "youtube": {
+   "por": "capitulo",
+   "de": 1,
+   "feitos": 0,
+   "total": 0,
+   "publicados": 0,
+   "programados": 0,
+   "removidos": [],
+   "proximo": null,
+   "ate": null,
+   "livres": [],
+   "faltam": 1,
+   "aProgramar": []
+  },
+  "ritmo": {
+   "ultimos7": 0,
+   "porDia": 0,
+   "diasParaAcabar": null
+  },
+  "tempos": {
+   "videos": 0,
+   "ms": {
+    "mediana": null,
+    "media": null,
+    "soma": 0
+   },
+   "revisoes": null,
+   "porMinuto": null,
+   "etapas": {},
+   "lista": []
+  }
+ },
+ "conteudo": {
+  "total": 0,
+  "versiculos": {},
+  "texto": {},
+  "audio": {},
+  "video": {},
+  "historias": [],
+  "capitulos": [
+   {
+    "id": "mosias-01",
+    "versiculos": null,
+    "partes": [],
+    "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
+    "etapas": {
+     "versiculos": "dividir",
+     "juntar": "espera",
+     "publicar": "espera"
+    }
+   }
+  ],
+  "juntar": {
+   "espera": 1
+  },
+  "publicar": {
+   "espera": 1
+  }
+ },
+ "fila": null,
+ "rodada": {
+  "numero": 1,
+  "inicio": "2026-12-23T07:07:42.000Z",
+  "deAudio": 0,
+  "proximoAudio": 0,
+  "pendencias": [
+   "1 capítulo sem a divisão aprovada",
+   "1 sem juntar",
+   "1 sem data no YouTube"
+  ]
+ },
+ "anteriores": [],
+ "fonte": "copia",
+ "geradoEm": "2026-12-23T07:11:30.857Z"
+}
