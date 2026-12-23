@@ -77,6 +77,7 @@ test('o perfil dos longos serve no motor da marca, e o motor deste clone é o da
   assert.equal(p.youtube, 'capitulo', 'a data do YouTube é do capítulo (o vídeo juntado), não de cada parte');
   assert.deepEqual(p.etapas.map(e => e.k), ['versiculos', 'texto', 'audio', 'video', 'juntar', 'publicar']);
   assert.notEqual(p.serie, PERFIL_BASE.serie, 'a série dos longos tem a pasta dela');
+  assert.equal(p.cache, '~/.cache/videos-flovatar-longo', 'e os rascunhos dela (os vNNN se repetem nos vídeos curtos)');
   assert.equal(p.titulo, PERFIL_BASE.titulo, 'o nome do Estúdio é o mesmo: só a marca do formato muda');
   // o que é igual nos dois formatos vem da base (o perfil daqui só diz o que muda): a narração e o vídeo usam os mesmos pedidos
   const base = k => PERFIL_BASE.etapas.find(e => e.k === k), daqui = k => p.etapas.find(e => e.k === k);
