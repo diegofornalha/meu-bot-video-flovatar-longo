@@ -52,10 +52,12 @@
    "definido": 4
   },
   "texto": {
-   "gerar": 4
+   "gerado": 1,
+   "gerar": 3
   },
   "audio": {
-   "falta": 4
+   "narrar": 1,
+   "falta": 3
   },
   "video": {
    "espera": 4
@@ -74,8 +76,8 @@
     "titulo": "O rei Benjamim ensina os filhos e fala das placas de latão",
     "etapas": {
      "versiculos": "definido",
-     "texto": "gerar",
-     "audio": "falta",
+     "texto": "gerado",
+     "audio": "narrar",
      "video": "espera"
     }
    },
@@ -172,5 +174,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:21:13.560Z"
+ "geradoEm": "2026-12-23T16:27:55.109Z"
 }
