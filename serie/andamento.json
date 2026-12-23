@@ -26,14 +26,26 @@
    "historia": null,
    "handoff": null,
    "youtube": null
+  },
+  {
+   "audio": 5,
+   "video": "v005",
+   "slug": "mosias-01-p0-antes-de-mosias",
+   "mp4": false,
+   "estado": "fila",
+   "producao": null,
+   "titulo": null,
+   "historia": null,
+   "handoff": null,
+   "youtube": null
   }
  ],
  "resumo": {
-  "total": 2,
+  "total": 3,
   "prontos": 0,
   "andamento": 0,
   "comVideo": 0,
-  "fila": 2,
+  "fila": 3,
   "ultimoPronto": null,
   "buracos": [],
   "feitos": 0,
@@ -80,8 +92,8 @@
    "gerado": 5
   },
   "audio": {
-   "aprovar": 2,
-   "narrar": 3
+   "aprovar": 3,
+   "narrar": 2
   },
   "video": {
    "espera": 5
@@ -159,7 +171,6 @@
    },
    {
     "video": "v005",
-    "slug": "mosias-01-p0-antes-de-mosias",
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
     "capitulo": "mosias-01",
     "parte": 0,
@@ -169,7 +180,7 @@
     "etapas": {
      "versiculos": "definido",
      "texto": "gerado",
-     "audio": "narrar",
+     "audio": "aprovar",
      "video": "espera"
     }
    }
@@ -205,14 +216,14 @@
   "numero": 1,
   "inicio": "2026-12-23T07:07:42.000Z",
   "deAudio": 0,
-  "proximoAudio": 3,
+  "proximoAudio": 6,
   "pendencias": [
-   "2 na fila",
+   "3 na fila",
    "1 sem juntar",
    "1 sem data no YouTube"
   ]
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:42:31.745Z"
+ "geradoEm": "2026-12-23T16:56:07.681Z"
 }
