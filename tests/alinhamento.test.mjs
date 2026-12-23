@@ -52,15 +52,17 @@ test('modulos.json: o que o meu-bot exige (regras do parseManifesto)', () => {
 });
 
 test('o motor não mora aqui: nada dele está versionado, nem com outro nome', () => {
-  const doMotor = versionados.filter(f => /^(video-flovatar|ferramentas|pecas|personagens|referencia)(\/|$)/.test(f) || f === 'perfil.json' || f === '.motor');
-  assert.deepEqual(doMotor, [], 'video-flovatar/, ferramentas/, pecas, personagens e o perfil.json da raiz são do base.sh, não do git');
+  const doMotor = versionados.filter(f => /^(video-flovatar|ferramentas|narrador|pecas|personagens|referencia)(\/|$)/.test(f) || f === 'perfil.json' || f === '.motor');
+  assert.deepEqual(doMotor, [], 'video-flovatar/, ferramentas/, narrador/, pecas, personagens e o perfil.json da raiz são do base.sh, não do git');
   const ignora = fs.readFileSync(path.join(RAIZ, '.gitignore'), 'utf8');
-  for (const p of ['/video-flovatar/', '/ferramentas/', '/pecas', '/personagens', '/perfil.json', '/.motor']) assert.ok(ignora.split('\n').includes(p), `o .gitignore tem de ignorar ${p}`);
+  for (const p of ['/video-flovatar/', '/ferramentas/', '/narrador/', '/pecas', '/personagens', '/perfil.json', '/.motor']) assert.ok(ignora.split('\n').includes(p), `o .gitignore tem de ignorar ${p}`);
   assert.ok(temMotor, 'o motor não está neste clone: rode sh base.sh');
+  // a narração de cada parte mede o tempo das palavras com o narrador do motor: sem ele, o audio-externo.py para no meio
+  assert.ok(fs.existsSync(path.join(RAIZ, 'narrador', 'alinhar.py')), 'falta narrador/alinhar.py: o base.sh tem de trazer a pasta narrador do motor');
   // nenhum arquivo de código daqui tem o nome de um do motor: seria uma cópia que um dia fica diferente. Só os que o
   // contrato do módulo exige com esse nome (os scripts da pasta do módulo e o perfil) e os de qualquer repositório.
   const nomes = new Set(); const anda = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.isDirectory()) { if (!['node_modules', 'cenas', 'out'].includes(e.name)) anda(path.join(d, e.name)); } else nomes.add(e.name); } };
-  anda(path.join(RAIZ, 'video-flovatar')); anda(path.join(RAIZ, 'ferramentas'));
+  anda(path.join(RAIZ, 'video-flovatar')); anda(path.join(RAIZ, 'ferramentas')); anda(path.join(RAIZ, 'narrador'));
   const permitidos = new Set([`${m.pasta}/config.sh`, `${m.pasta}/instalar.sh`, `${m.pasta}/desinstalar.sh`, `${m.pasta}/testar.sh`, `${m.pasta}/perfil.json`, `${m.pasta}/CHANGELOG.md`]);
   const repetidos = versionados.filter(f => /\.(mjs|js|sh|py|json|css|html|md)$/.test(f) && !permitidos.has(f) && f.includes('/') && !f.startsWith('.github/') && nomes.has(path.basename(f)));
   assert.deepEqual(repetidos, [], 'arquivo com o nome de um do motor: o que serve aos dois formatos mora no motor');

@@ -53,8 +53,8 @@ node longo/juntar.mjs mosias-01              # junta: mp4, lista de tempos e reg
 sh ferramentas/andamento.sh             # publica a cópia do andamento
 ```
 
-Depois do `base.sh`, todo comando do guia da série (o do motor) vale aqui sem mudar nada. As pastas `video-flovatar/` e
-`ferramentas/` são cópias: nunca edite, a mudança some na próxima vez que o `base.sh` rodar.
+Depois do `base.sh`, todo comando do guia da série (o do motor) vale aqui sem mudar nada. As pastas `video-flovatar/`,
+`ferramentas/` e `narrador/` são cópias: nunca edite, a mudança some na próxima vez que o `base.sh` rodar.
 
 A pasta da série (padrão `~/Desktop/vídeos/flovatar-longo`):
 
