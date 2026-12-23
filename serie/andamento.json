@@ -49,10 +49,10 @@
  "conteudo": {
   "total": 4,
   "versiculos": {
-   "aprovar": 4
+   "definido": 4
   },
   "texto": {
-   "espera": 4
+   "gerar": 4
   },
   "audio": {
    "falta": 4
@@ -73,8 +73,8 @@
     ],
     "titulo": "O rei Benjamim ensina os filhos e fala das placas de latão",
     "etapas": {
-     "versiculos": "aprovar",
-     "texto": "espera",
+     "versiculos": "definido",
+     "texto": "gerar",
      "audio": "falta",
      "video": "espera"
     }
@@ -91,8 +91,8 @@
     ],
     "titulo": "Benjamim manda os filhos examinarem os registros",
     "etapas": {
-     "versiculos": "aprovar",
-     "texto": "espera",
+     "versiculos": "definido",
+     "texto": "gerar",
      "audio": "falta",
      "video": "espera"
     }
@@ -109,8 +109,8 @@
     ],
     "titulo": "Benjamim envelhece e avisa Mosias que ele vai ser o rei",
     "etapas": {
-     "versiculos": "aprovar",
-     "texto": "espera",
+     "versiculos": "definido",
+     "texto": "gerar",
      "audio": "falta",
      "video": "espera"
     }
@@ -127,8 +127,8 @@
     ],
     "titulo": "Mosias fica encarregado do reino, das placas, da espada e da esfera",
     "etapas": {
-     "versiculos": "aprovar",
-     "texto": "espera",
+     "versiculos": "definido",
+     "texto": "gerar",
      "audio": "falta",
      "video": "espera"
     }
@@ -146,7 +146,7 @@
     ],
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
     "etapas": {
-     "versiculos": "aprovar",
+     "versiculos": "definido",
      "juntar": "espera",
      "publicar": "espera"
     }
@@ -166,12 +166,11 @@
   "deAudio": 0,
   "proximoAudio": 0,
   "pendencias": [
-   "1 capítulo sem a divisão aprovada",
    "1 sem juntar",
    "1 sem data no YouTube"
   ]
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:07:52.733Z"
+ "geradoEm": "2026-12-23T16:21:13.560Z"
 }
