@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.join(AQUI, '..');
 export const ALVO_LUFS = -14, PICO_MAX = -1.5, ABERTURA_S = 3, FECHO_S = 8;
 
-/** "mosias-01" → "Mosias 1"; `nomes` traz os nomes com acento ou número ({ "1-nefi": "1 Néfi" }). */
+/** "mosias-01" → "Mosias 1"; `nomes` traz os nomes com acento ou número ({ "1nefi": "1 Néfi" }): é o "livros" do serie.json dos roteiros. */
 export function nomeDoCapitulo(id, nomes = {}) {
   const m = /^(.+)-(\d{2})$/.exec(String(id || '')); if (!m) return String(id || '');
   const livro = typeof nomes[m[1]] === 'string' && nomes[m[1]].trim() ? nomes[m[1]].trim() : m[1].split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
@@ -168,7 +168,8 @@ export async function juntar(capitulo, { serie: dirDaSerie, abertura, fecho, abe
   };
   const ab = cartao(abertura, 'abertura', aberturaS), fe = cartao(fecho, 'fecho', fechoS);
   if (erros.length) return { ok: false, erros };
-  const nomes = (() => { try { return JSON.parse(fs.readFileSync(path.join(D, 'roteiros-virais', 'serie.json'), 'utf8')).nomes || {}; } catch { return {}; } })();
+  // o nome do livro como a série escreve ("livros" no serie.json dos roteiros: { "1nefi": "1 Néfi", "mosias": "Mosias" })
+  const nomes = (() => { try { return JSON.parse(fs.readFileSync(path.join(D, 'roteiros-virais', 'serie.json'), 'utf8')).livros || {}; } catch { return {}; } })();
   const nome = nomeDoCapitulo(capitulo, nomes), esperado = (ab?.segundos || 0) + partes.reduce((s, p) => s + p.duracao, 0) + (fe?.segundos || 0);
   const tempos = listaDeTempos(partes, { abertura: ab?.segundos || 0, capitulo: nome }), avisos = avisosDosTempos(tempos, esperado);
   if (!fe) avisos.push('sem fecho: a tela final do YouTube (vídeos sugeridos) pede de 5 a 20 s no fim do vídeo');

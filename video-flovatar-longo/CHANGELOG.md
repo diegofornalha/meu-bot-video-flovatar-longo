@@ -1,5 +1,11 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.1.1
+
+- O pedido de dividir o capítulo fala do tamanho certo de cada parte (mais ou menos o de um vídeo curto; os limites são
+  os da receita do vídeo longo, no motor dos Roteiros virais) e manda conferir a divisão pelos dois conferidores.
+- `longo/juntar.mjs` escreve o nome do livro como a série escreve (`livros`, no `serie.json` dos roteiros): "1 Néfi 3".
+
 ## 0.1.0
 
 O começo: o módulo dos vídeos longos horizontais (1920 × 1080) do Livro de Mórmon, um vídeo por capítulo.
