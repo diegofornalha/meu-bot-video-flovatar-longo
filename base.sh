@@ -2,7 +2,7 @@
 # base.sh — traz o motor para dentro deste clone, na marca fixada (MOTOR_TAG, em video-flovatar-longo/config.sh).
 #   sh base.sh            traz (ou atualiza para a marca de agora) e diz o que fez
 #   sh base.sh --conferir só diz se o motor daqui é o da marca (sai com 1 se não for)
-# Este repositório não versiona o motor: video-flovatar/, ferramentas/, pecas e personagens são cópias que o git ignora,
+# Este repositório não versiona o motor: video-flovatar/, ferramentas/, narrador/, pecas e personagens são cópias que o git ignora,
 # como uma pasta node_modules. Com elas no lugar, todo comando do guia da série vale aqui sem mudar uma letra
 # (node video-flovatar/serie.mjs, sh video-flovatar/tools/render.sh, sh ferramentas/andamento.sh ...), e o perfil dos
 # vídeos longos (perfil.json, um atalho para video-flovatar-longo/perfil.json) faz o motor trabalhar na tela horizontal.
@@ -18,8 +18,9 @@ if [ "${1:-}" = "--conferir" ]; then
 fi
 command -v rsync >/dev/null 2>&1 || { echo "falta o rsync nesta máquina"; exit 2; }
 trazer_motor || { echo "não consegui baixar o motor ($MOTOR_TAG) de $MOTOR_URL: confira a internet e o git"; exit 2; }
-# as cenas de trabalho (video-flovatar/cenas) e o que o npm instalou ficam: o resto é trocado pelo da marca
-for p in video-flovatar ferramentas; do
+# as cenas de trabalho (video-flovatar/cenas) e o que o npm instalou ficam: o resto é trocado pelo da marca.
+# narrador/ é o que mede o tempo de cada palavra da narração (o ferramentas/audio-externo.py chama o narrador/alinhar.py)
+for p in video-flovatar ferramentas narrador; do
   mkdir -p "$RAIZ/$p"
   rsync -a --delete --exclude '/cenas/' --exclude 'node_modules/' --exclude '/out/' --exclude '__pycache__/' "$MOTOR_DIR/$p/" "$RAIZ/$p/"
 done

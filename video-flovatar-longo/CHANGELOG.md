@@ -1,5 +1,11 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.4.1
+
+- **Conserto: o tempo de cada palavra da narração.** O `base.sh` não trazia a pasta `narrador` do motor, e a montagem
+  do mp3 de uma parte (`ferramentas/audio-externo.py`) parava na hora de medir as palavras. Agora a pasta vem junto.
+  Quem já tem o clone: `sh base.sh`.
+
 ## 0.4.0
 
 - **Botão "Aprovado" no áudio de cada parte.** O mp3 que espera você ouvir ganhou o botão **Aprovado**, debaixo de
