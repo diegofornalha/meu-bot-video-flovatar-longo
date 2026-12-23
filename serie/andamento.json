@@ -81,12 +81,14 @@
    "gerar": 2
   },
   "audio": {
-   "aprovar": 2,
+   "aprovado": 1,
+   "aprovar": 1,
    "falta": 2,
    "narrar": 1
   },
   "video": {
-   "espera": 5
+   "falta": 1,
+   "espera": 4
   },
   "historias": [
    {
@@ -102,8 +104,8 @@
     "etapas": {
      "versiculos": "definido",
      "texto": "gerado",
-     "audio": "aprovar",
-     "video": "espera"
+     "audio": "aprovado",
+     "video": "falta"
     }
    },
    {
@@ -216,5 +218,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:36:51.723Z"
+ "geradoEm": "2026-12-23T16:39:31.740Z"
 }
