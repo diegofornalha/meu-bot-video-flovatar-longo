@@ -77,14 +77,14 @@
    "definido": 5
   },
   "texto": {
-   "gerado": 3,
-   "gerar": 2
+   "gerado": 4,
+   "gerar": 1
   },
   "audio": {
    "aprovado": 1,
    "aprovar": 1,
-   "falta": 2,
-   "narrar": 1
+   "narrar": 2,
+   "falta": 1
   },
   "video": {
    "falta": 1,
@@ -138,8 +138,8 @@
     "titulo": "Benjamim envelhece e avisa Mosias que ele vai ser o rei",
     "etapas": {
      "versiculos": "definido",
-     "texto": "gerar",
-     "audio": "falta",
+     "texto": "gerado",
+     "audio": "narrar",
      "video": "espera"
     }
    },
@@ -218,5 +218,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T16:39:31.740Z"
+ "geradoEm": "2026-12-23T16:40:00.478Z"
 }
