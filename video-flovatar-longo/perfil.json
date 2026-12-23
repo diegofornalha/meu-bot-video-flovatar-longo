@@ -1,0 +1,106 @@
+{
+  "id": "longos",
+  "marca": "· Longos (horizontal)",
+  "formato": "horizontal",
+  "serie": "~/Desktop/vídeos/flovatar-longo",
+  "nomeDaSerie": "da série de vídeos longos do Flovatar (O Livro de Mórmon, horizontal)",
+  "caminho": "Dos versículos ao vídeo completo",
+  "contagem": "partes feitas",
+  "completa": "As {n} partes estão feitas, e os capítulos estão juntados e com data no YouTube.",
+  "youtube": "capitulo",
+  "comandos": {
+    "juntar": "node {dir}/motor/longo/juntar.mjs"
+  },
+  "etapas": [
+    {
+      "k": "versiculos",
+      "nome": "Versículos",
+      "rotulo": "versículos",
+      "motor": "fonte: o texto do capítulo",
+      "oque": "O capítulo é dividido em blocos de versículos seguidos. Cada bloco vira uma parte, e quem aprova a divisão é você.",
+      "acoes": {
+        "dividir": {
+          "botao": "Dividir",
+          "title": "Leva ao chat o pedido de dividir {capitulo} em blocos de versículos",
+          "frase": "{capitulo} ainda não tem a divisão em blocos.",
+          "dica": "A conversa lê o capítulo inteiro e propõe os blocos; você aprova antes de qualquer texto.",
+          "pedido": "Divida {capitulo} em blocos de versículos. É o primeiro passo do vídeo completo do capítulo, {serie}.[[ O texto completo do capítulo: {fonte}.]] Use a skill gerar-roteiros-virais para achar o motor dos Roteiros virais. No computador da série (pela ponte “Este computador”), rode node <motor dos Roteiros virais>/pedido.mjs {dir}/roteiros-virais {id} blocos e entregue esse pedido a um ajudante: ele lê o capítulo inteiro e propõe os blocos (versículos seguidos, sem pular nem repetir nenhum; cada bloco vira uma parte de um a dois minutos de narração). Grave a divisão em {dir}/roteiros-virais/blocos/{id}.json, confira com {cmd.serie} blocos {id} e me mostre os blocos, com os versículos e o título de cada parte. Não aprove por mim e não escreva texto agora. No fim, rode {cmd.andamento}.[[ O que está errado na divisão de agora: {erro}.]]"
+        },
+        "aprovar": {
+          "botao": "Aprovar",
+          "title": "Leva ao chat o pedido de aprovar a divisão de {capitulo}",
+          "frase": "A divisão de {capitulo} espera a sua aprovação.",
+          "dica": "Confira na tabela os versículos de cada parte. Com a divisão aprovada, os textos podem ser gerados.",
+          "pedido": "Aprovei a divisão de {capitulo} em {quantas} partes ({partes}) {serie}. No computador da série (pela ponte “Este computador”), rode {cmd.serie} blocos {id} aprovado e depois {cmd.andamento}, e me mostre a saída. Não gere os textos agora: esse é o passo seguinte (o botão Gerar de cada parte)."
+        }
+      }
+    },
+    {
+      "k": "texto",
+      "nome": "Texto",
+      "oque": "Cada bloco é recontado na voz da série, versículo a versículo. Gerar põe o texto da parte na pasta.",
+      "acoes": {
+        "gerar": {
+          "title": "Põe o texto da parte {video} na pasta dos textos",
+          "frase": "O texto da parte {video} ainda não foi gerado.",
+          "dica": "Ele reconta os versículos {versos} de {capitulo}, sem pular nenhum.",
+          "pedido": "Gere o texto da parte {video} {serie}: {capitulo}, {nome} (versículos {versos}). Use a skill gerar-roteiros-virais para achar o motor dos Roteiros virais. No computador da série (pela ponte “Este computador”), rode {cmd.serie} texto {video} (ele põe o texto em {pasta.textos}) e depois {cmd.andamento}, e me mostre a saída. Se o texto ainda não foi escrito, escreva antes pelo motor dos Roteiros virais, na receita do vídeo longo (node <motor dos Roteiros virais>/pedido.mjs {dir}/roteiros-virais {nnn} roteirista, e depois o revisor): a narração reconta o bloco versículo a versículo, na voz da série, sem pular nem inventar nada, e o revisor confere a cobertura de cada versículo.[[ O texto completo do capítulo: {fonte}.]]"
+        }
+      }
+    },
+    {
+      "k": "audio",
+      "oque": "O texto de cada parte vira mp3; você ouve e aprova.",
+      "acoes": {
+        "gerar": {
+          "dica": "Quem narra é uma conversa do chat, com a skill da narração. Narrar gasta créditos do Pictory (uns 6 por parte)."
+        }
+      }
+    },
+    {
+      "k": "video",
+      "nome": "Vídeo da parte",
+      "oque": "O áudio aprovado vira animação, na tela horizontal."
+    },
+    {
+      "k": "juntar",
+      "nome": "Juntar",
+      "rotulo": "juntar",
+      "motor": "motor: juntar (ffmpeg)",
+      "oque": "As partes prontas do capítulo viram um vídeo só.",
+      "pasta": "completos",
+      "abrir": "Abrir completos",
+      "acoes": {
+        "juntar": {
+          "botao": "Juntar",
+          "title": "Leva ao chat o pedido de juntar as partes de {capitulo}",
+          "frase": "As partes de {capitulo} estão prontas para virar um vídeo só.",
+          "dica": "Quem junta é uma conversa do chat; depois um revisor assiste ao vídeo inteiro.",
+          "pedido": "Junte as partes de {capitulo} ({partes}) no vídeo completo {serie}. No computador da série (pela ponte “Este computador”), rode {cmd.juntar} {id}: ele recusa se faltar parte ou se alguma não estiver pronta, junta na ordem dos blocos, acerta o volume, confere a duração e grava a lista de tempos de cada bloco (os capítulos do vídeo no YouTube). O vídeo sai em {pasta.completos}. Depois peça a um revisor independente para assistir ao vídeo inteiro (as emendas entre as partes, o volume, a legenda) e me mostre o parecer. No fim, rode {cmd.andamento}. Não publique nada."
+        },
+        "deNovo": {
+          "herda": "juntar",
+          "botao": "Juntar de novo",
+          "title": "Uma parte mudou depois de juntar: leva ao chat o pedido de juntar {capitulo} de novo",
+          "frase": "Uma parte de {capitulo} mudou depois que o vídeo completo foi feito."
+        }
+      }
+    },
+    {
+      "k": "publicar",
+      "nome": "Publicar",
+      "rotulo": "publicar",
+      "motor": "YouTube: vídeo longo",
+      "oque": "O vídeo completo ganha data no YouTube, e o curto do capítulo aponta para ele.",
+      "acoes": {
+        "agendar": {
+          "botao": "Agendar",
+          "title": "Leva ao chat o pedido de agendar o vídeo completo de {capitulo}",
+          "frase": "O vídeo completo de {capitulo} ainda não tem data no YouTube.",
+          "dica": "Quem agenda é uma conversa do chat. Nada é publicado sem o seu OK.",
+          "pedido": "Agende no YouTube o vídeo completo de {capitulo} {serie}. É um vídeo longo, horizontal: não é Short. No computador da série (pela ponte “Este computador”): o mp4 e a lista de tempos de cada bloco (os capítulos, para a descrição) estão em {pasta.completos}. Antes de programar, me mostre o título, a descrição (com os tempos) e a data, e espere o meu OK. Depois da confirmação do YouTube Studio, marque com {cmd.serie} postado {id} \"AAAA-MM-DD HH:MM\" e rode {cmd.andamento}. No fim, me lembre de ligar o vídeo curto deste capítulo ao vídeo completo (vídeo relacionado e descrição). Só este vídeo."
+        }
+      }
+    }
+  ]
+}

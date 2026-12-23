@@ -1,0 +1,81 @@
+{
+  "produto": "meu-bot-video-flovatar-longo",
+  "modulos": [
+    {
+      "id": "video-flovatar-longo",
+      "rotulo": "Vídeo Flovatar · Longos",
+      "descricao": "O Livro de Mórmon em vídeo longo horizontal (1920 × 1080), no mesmo traço, voz e legenda dos vídeos curtos: um vídeo por capítulo, recontado versículo a versículo. O capítulo é dividido em blocos de versículos, cada bloco vira uma parte, e no fim as partes são juntadas num vídeo só. Usa o motor do Vídeo Flovatar numa versão fixada, e o Estúdio mostra o andamento de cada capítulo.",
+      "versao": "0.1.0",
+      "pasta": "video-flovatar-longo",
+      "instalar": "instalar.sh",
+      "desinstalar": "desinstalar.sh",
+      "testar": "testar.sh",
+      "categoria": "Vídeo",
+      "exemplos": [
+        "Divida Mosias 1 em blocos de versículos.",
+        "Como estão as partes do vídeo longo de Mosias 1?",
+        "Junte as partes de Mosias 1 no vídeo completo."
+      ],
+      "opcoes": [
+        {
+          "chave": "SERIE_DIR",
+          "rotulo": "Pasta da série",
+          "tipo": "texto",
+          "padrao": "~/Desktop/vídeos/flovatar-longo",
+          "ajuda": "A pasta da série dos vídeos longos: motor/ (um clone deste repositório, com o motor trazido pelo base.sh) e as entregas: entregas/1-textos, entregas/2-audios, entregas/3-videos/<livro>/cap-CC/parte-N (as partes) e entregas/4-completos/<livro>/cap-CC (o vídeo juntado). Numa máquina sem essa pasta, o Estúdio mostra a cópia publicada no repositório."
+        },
+        {
+          "chave": "SERIE_URL",
+          "rotulo": "Cópia do andamento (URL)",
+          "tipo": "texto",
+          "padrao": "",
+          "ajuda": "Vazio: a cópia serie/andamento.json do repositório de onde o módulo veio. Só é usada quando a pasta da série não existe nesta máquina."
+        }
+      ],
+      "pagina": {
+        "rotulo": "Estúdio Flovatar · Longos",
+        "porta": 8887,
+        "caminho": "/"
+      },
+      "guia": {
+        "paraQue": "Acompanhar a série O Livro de Mórmon em vídeo longo horizontal: a divisão de cada capítulo em blocos de versículos, o texto, o áudio e o vídeo de cada parte, o vídeo completo do capítulo e a data dele no YouTube.",
+        "cuidados": [
+          "A página mostra o andamento e leva os pedidos ao chat. Quem faz os vídeos é a skill gerar-videos-flovatar, no computador da série.",
+          "Este módulo não tem motor próprio: ao ligar, ele baixa o motor do Vídeo Flovatar (o dos vídeos curtos) na versão fixada. Precisa de internet e do git na primeira vez.",
+          "A narração reconta o capítulo versículo a versículo, na voz da série: não pula nem inventa nada. Deus, anjos e visões aparecem só como luz.",
+          "Narrar gasta créditos do Pictory, e nada é publicado pelo módulo: o vídeo completo fica na pasta de entregas para você ver e decidir."
+        ],
+        "texto": [
+          "Abra o Estúdio para ver cada capítulo: a divisão em blocos de versículos (você aprova), e depois o texto, o áudio e o vídeo de cada parte. Com todas as partes prontas, o botão Juntar leva ao chat o pedido de fazer o vídeo completo; depois vem a data no YouTube. O vídeo curto do capítulo é o chamariz: ele aponta para o vídeo completo."
+        ]
+      },
+      "passos": [
+        {
+          "id": "ligar",
+          "titulo": "Ligue o módulo",
+          "texto": "O instalador baixa o motor do Vídeo Flovatar na versão fixada e sobe o Estúdio dos vídeos longos.",
+          "conclui": "ligado"
+        },
+        {
+          "id": "testar",
+          "titulo": "Teste a conexão",
+          "texto": "O teste confere o motor, o Node, o ffmpeg, o Claude Code, o renderizador e o Estúdio.",
+          "conclui": "testado"
+        },
+        {
+          "id": "abrir",
+          "titulo": "Abra o Estúdio Flovatar · Longos",
+          "texto": "A página mostra cada capítulo com as partes embaixo: o que espera a sua aprovação, o que está em produção e o que já pode ser juntado.",
+          "conclui": "manual"
+        }
+      ],
+      "requisitos": [
+        "Node 20 ou mais novo, ffmpeg e git nesta máquina",
+        "Claude Code (comando claude) com a conta conectada",
+        "O motor do Vídeo Flovatar (o módulo baixa sozinho, na marca fixada em video-flovatar-longo/config.sh)",
+        "lemo-opuscar, o renderizador (o motor baixa sozinho em LEMO_DIR)",
+        "Só para construir cenas nesta máquina: o catálogo de peças do Flovatar (o mesmo dos vídeos curtos)"
+      ]
+    }
+  ]
+}
