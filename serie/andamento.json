@@ -92,13 +92,13 @@
    "gerado": 5
   },
   "audio": {
-   "aprovar": 2,
-   "narrar": 2,
-   "aprovado": 1
+   "aprovar": 1,
+   "aprovado": 2,
+   "narrar": 2
   },
   "video": {
-   "espera": 4,
-   "falta": 1
+   "espera": 3,
+   "falta": 2
   },
   "historias": [
    {
@@ -122,7 +122,6 @@
    {
     "video": "v002",
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
-    "mp3": "002_mosias-01-p2-examinem-os-registros.mp3",
     "capitulo": "mosias-01",
     "parte": 2,
     "versos": [
@@ -133,8 +132,8 @@
     "etapas": {
      "versiculos": "definido",
      "texto": "gerado",
-     "audio": "aprovar",
-     "video": "espera"
+     "audio": "aprovado",
+     "video": "falta"
     }
    },
    {
@@ -240,5 +239,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-23T22:28:24.103Z"
+ "geradoEm": "2026-12-24T00:06:04.936Z"
 }
