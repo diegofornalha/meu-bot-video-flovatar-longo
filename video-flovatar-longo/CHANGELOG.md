@@ -1,5 +1,13 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.5.4
+
+- **A aprovação aparece segundos depois de a conversa concluir.** No app, a linha ficava em "aprovação pedida no
+  chat" por até cinco minutos depois de o pedido ser concluído, porque a página recebia do GitHub a cópia velha do
+  andamento. Agora ela lê a cópia pelo commit de agora e fica verde em uns cinco segundos.
+- O contador "desde o início" voltou a andar de segundo em segundo.
+- Motor na marca `video-flovatar-v0.29.1`.
+
 ## 0.5.3
 
 - **O Aprovado responde na hora.** No app, depois do Aprovado (do mp3 ou do vídeo completo) a linha mostra "aprovação
