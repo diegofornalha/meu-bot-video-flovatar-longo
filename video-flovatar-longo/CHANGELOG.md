@@ -1,5 +1,12 @@
 # Mudanças do módulo Vídeo Flovatar · Longos
 
+## 0.5.3
+
+- **O Aprovado responde na hora.** No app, depois do Aprovado (do mp3 ou do vídeo completo) a linha mostra "aprovação
+  pedida no chat" no lugar dos botões e fica verde sozinha quando a conversa marca. Antes ela continuava oferecendo o
+  botão por um ou dois minutos.
+- Motor na marca `video-flovatar-v0.29.0`.
+
 ## 0.5.2
 
 - **Ouvir abre uma caixa.** O Ouvir do mp3 que espera você abre uma caixa com o tocador, o **Aprovado** e o **Fechar**:
