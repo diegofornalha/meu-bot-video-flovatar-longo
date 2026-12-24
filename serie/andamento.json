@@ -92,19 +92,17 @@
    "gerado": 5
   },
   "audio": {
-   "aprovar": 1,
-   "aprovado": 2,
+   "aprovado": 3,
    "narrar": 2
   },
   "video": {
-   "espera": 3,
-   "falta": 2
+   "falta": 3,
+   "espera": 2
   },
   "historias": [
    {
     "video": "v001",
     "fonte": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/1?lang=por",
-    "mp3": "001_mosias-01-p1-benjamim-ensina-os-filhos.mp3",
     "capitulo": "mosias-01",
     "parte": 1,
     "versos": [
@@ -115,8 +113,8 @@
     "etapas": {
      "versiculos": "definido",
      "texto": "gerado",
-     "audio": "aprovar",
-     "video": "espera"
+     "audio": "aprovado",
+     "video": "falta"
     }
    },
    {
@@ -239,5 +237,5 @@
  },
  "anteriores": [],
  "fonte": "copia",
- "geradoEm": "2026-12-24T00:06:21.499Z"
+ "geradoEm": "2026-12-24T00:38:36.163Z"
 }
