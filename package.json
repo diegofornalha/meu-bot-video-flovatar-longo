@@ -1,6 +1,6 @@
 {
   "name": "meu-bot-video-flovatar-longo",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Vídeo Flovatar · Longos: o Livro de Mórmon em vídeo longo horizontal, um por capítulo, versículo a versículo. Usa o motor do meu-bot-video-flovatar numa marca fixada (módulo do meu-bot).",
   "license": "MIT",
   "private": true,
